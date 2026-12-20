@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultats · Sondeig municipal Amposta 2027</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Resultats<br><span>Sondeig municipal Amposta 2027</span></h1>
+    <p class="sub" id="meta">Carregant…</p>
+  </header>
+  <p class="note">Sondeig obert: hi respon qui vol. No és una mostra representativa de la població d’Amposta i no s’ha de llegir com una enquesta estadística.</p>
+  <div id="res"></div>
+  <p class="link"><a href="/">Participar al sondeig</a></p>
+  <footer><a href="/privacitat">Privacitat</a></footer>
+</main>
+<script>
+'use strict';
+(async function load() {
+  const $ = (id) => document.getElementById(id);
+  const [cfg, data] = await Promise.all([
+    fetch('/api/config').then((r) => r.json()),
+    fetch('/api/results').then((r) => r.json()),
+  ]);
+  const res = $('res');
+  res.replaceChildren();
+  if (data.hidden === 'veda') {
+    $('meta').textContent = 'Resultats no disponibles';
+    res.innerHTML = '<p class="note">La llei electoral prohibeix publicar sondejos durant els cinc dies anteriors a les eleccions. Els resultats tornaran a ser visibles després de la votació.</p>';
+    return;
+  }
+  if (data.hidden === 'pocs') {
+    $('meta').textContent = `${data.total} respostes`;
+    res.innerHTML = `<p class="note">Els resultats es mostraran quan hi hagi com a mínim ${data.min} respostes.</p>`;
+    return;
+  }
+  $('meta').textContent = `${data.total} respostes · actualitzat ${new Date(data.updated).toLocaleString('ca-ES', { dateStyle: 'short', timeStyle: 'short' })}`;
+  for (const q of cfg.survey.questions) {
+    const rows = data.results[q.id].slice().sort((a, b) => b.n - a.n);
+    const max = Math.max(1, ...rows.map((r) => r.n));
+    const card = document.createElement('section');
+    card.className = 'card';
+    const h = document.createElement('h2');
+    h.textContent = q.text;
+    card.appendChild(h);
+    for (const r of rows) {
+      const pct = data.total ? (100 * r.n) / data.total : 0;
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = '<span class="lbl"></span><span class="track"><span class="fill"></span></span><span class="pct"></span>';
+      row.querySelector('.lbl').textContent = r.option;
+      row.querySelector('.fill').style.width = `${(100 * r.n) / max}%`;
+      row.querySelector('.pct').textContent = `${pct.toLocaleString('ca-ES', { maximumFractionDigits: 1 })}%`;
+      row.title = `${r.n} respostes`;
+      card.appendChild(row);
+    }
+    res.appendChild(card);
+  }
+  setTimeout(load, 60000);
+})();
+</script>
+</body>
+</html>

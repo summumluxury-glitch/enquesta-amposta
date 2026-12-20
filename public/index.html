@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sondeig municipal Amposta 2027</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>Sondeig municipal<br><span>Amposta 2027</span></h1>
+    <p class="sub">Anònim · 1 minut · un vot per dispositiu</p>
+  </header>
+
+  <!-- Pas 0: filtre -->
+  <section id="s-intro" class="step">
+    <p>Aquest és un <strong>sondeig obert</strong>: hi respon qui vol, i per tant no és una enquesta estadística representativa.</p>
+    <p>No et demanem cap dada personal: ni nom, ni telèfon, ni correu. Per evitar vots repetits, només es pot votar una vegada des de cada mòbil o ordinador.</p>
+    <label class="check"><input type="checkbox" id="elegible"> Tinc 18 anys o més i estic empadronat/da a Amposta</label>
+    <button id="b-start" disabled>Començar</button>
+    <p class="link"><a href="/resultats">Veure resultats</a></p>
+  </section>
+
+  <!-- Preguntes (es generen) -->
+  <section id="s-q" class="step" hidden>
+    <div class="progress"><div id="bar"></div></div>
+    <p class="count" id="qcount"></p>
+    <h2 id="qtext"></h2>
+    <div id="opts" class="opts" role="radiogroup"></div>
+    <button id="b-back" class="ghost">Enrere</button>
+  </section>
+
+  <!-- Confirmar -->
+  <section id="s-confirm" class="step" hidden>
+    <h2>Revisa i envia el teu vot</h2>
+    <ul id="summary" class="summary"></ul>
+    <button id="b-vote">Enviar vot</button>
+    <button id="b-back2" class="ghost">Canviar respostes</button>
+    <p class="err" id="e-vote" role="alert"></p>
+  </section>
+
+  <!-- Fet -->
+  <section id="s-done" class="step" hidden>
+    <h2>Gràcies, el teu vot s'ha registrat.</h2>
+    <p>Comparteix el sondeig perquè hi participi més gent d'Amposta.</p>
+    <button id="b-share">Compartir</button>
+    <p class="link"><a href="/resultats">Veure resultats</a></p>
+  </section>
+
+  <section id="s-closed" class="step" hidden>
+    <h2 id="closed-msg"></h2>
+    <p class="link"><a href="/resultats">Veure resultats</a></p>
+  </section>
+
+  <footer><a href="/privacitat">Privacitat</a></footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

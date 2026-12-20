@@ -1,0 +1,35 @@
+{
+  "title": "Sondeig municipal Amposta 2027",
+  "questions": [
+    {
+      "id": "vot",
+      "text": "Si demà fossin les eleccions municipals, a qui votaries?",
+      "options": ["ERC", "Junts", "PSC", "Som Amposta", "Aliança Catalana", "PP", "Vox", "Comuns", "CUP", "Un altre partit", "En blanc", "No aniria a votar", "No ho sé"]
+    },
+    {
+      "id": "seguretat",
+      "text": "Ho tens decidit?",
+      "options": ["Segur", "Podria canviar"]
+    },
+    {
+      "id": "alcaldia",
+      "text": "Qui prefereixes com a alcalde o alcaldessa?",
+      "options": ["Adam Tomàs (ERC)", "Pere Montañana (PSC)", "Germán Císcar (Som Amposta)", "Manel Ferré (Junts)", "Èric Esteban (Aliança Catalana)", "Ángel Martínez (PP)", "Candidat/a de Vox", "Un altre", "No ho sé"]
+    },
+    {
+      "id": "vot2023",
+      "text": "Què vas votar a les municipals de 2023?",
+      "options": ["ERC", "Junts", "PSC", "Som Amposta", "PP", "Vox", "Un altre partit", "En blanc", "No vaig votar", "No ho recordo / No ho vull dir"]
+    },
+    {
+      "id": "edat",
+      "text": "Quina edat tens?",
+      "options": ["18-29", "30-44", "45-64", "65 o més"]
+    },
+    {
+      "id": "zona",
+      "text": "On vius?",
+      "options": ["Amposta ciutat", "Poble Nou del Delta", "Balada", "Eucaliptus", "Una altra zona del municipi"]
+    }
+  ]
+}
