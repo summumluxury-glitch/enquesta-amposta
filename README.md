@@ -29,7 +29,7 @@ npm test
 
 | Variable | Per a què |
 |---|---|
-| `HASH_SECRET` | Obligatòria en producció. Cadena llarga i aleatòria. No la canvieu un cop obert el sondeig. |
+| `HASH_SECRET` | Opcional. Si no hi és, se'n crea una d'aleatòria al fitxer `hash-secret`, al costat de la BD. No la canvieu un cop obert el sondeig. |
 | `MAX_VOTES_PER_IP_DAY` | Vots màxims per connexió i dia (per defecte 8). |
 | `DB_PATH` | On es guarda la base de dades SQLite (ha de ser un disc persistent). |
 | `RESULTS_MIN` | Respostes mínimes per mostrar resultats (per defecte 30). |
@@ -41,6 +41,8 @@ npm test
 
 1. **Hosting:** qualsevol servei que executi Node 20+ amb disc persistent
    (Railway, Render, Fly.io, un VPS...). Muntar el disc i apuntar-hi `DB_PATH`.
+   A Railway: *Deploy from GitHub repo*, afegir un *Volume* muntat a `/data`,
+   variable `DB_PATH=/data/enquesta.db` i, a *Settings > Networking*, *Generate Domain*.
 2. **Domini** (opcional) i un cartell amb un QR que hi apunti per difondre-la.
 3. Abans d'obrir: omplir el responsable i el correu a `public/privacitat.html`.
 4. En tancar el sondeig: esborrar les empremtes (`DELETE FROM voters;`).

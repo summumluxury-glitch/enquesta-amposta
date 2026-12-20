@@ -4,6 +4,7 @@
 // el servidor només en desa una empremta (HMAC), separada del vot.
 // A més, es limita el nombre de vots per connexió (IP) i dia.
 
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
@@ -12,8 +13,6 @@ const SURVEY = require('./questions.json');
 
 const env = process.env;
 const PORT = Number(env.PORT || 3000);
-const HASH_SECRET = env.HASH_SECRET || 'secret-de-prova-no-usar-en-produccio';
-if (!env.HASH_SECRET) console.warn('Avís: falta HASH_SECRET. Posa-hi una cadena llarga i aleatòria en producció.');
 // Vots màxims per connexió (IP) i dia: una casa o un bar comparteixen IP.
 const MAX_PER_IP = Number(env.MAX_VOTES_PER_IP_DAY ?? 8);
 // Nombre mínim de respostes abans de mostrar resultats.
@@ -25,7 +24,17 @@ const OPENS = env.SURVEY_OPENS ? new Date(env.SURVEY_OPENS) : null;
 const CLOSES = env.SURVEY_CLOSES ? new Date(env.SURVEY_CLOSES) : null;
 
 // ---------- Base de dades ----------
-const db = new Database(env.DB_PATH || path.join(__dirname, 'enquesta.db'));
+const DB_PATH = env.DB_PATH || path.join(__dirname, 'enquesta.db');
+const db = new Database(DB_PATH);
+// Clau per a les empremtes. Si no es dona HASH_SECRET, se'n crea una d'aleatòria
+// al costat de la base de dades i es reutilitza (no l'esborreu ni la canvieu).
+const HASH_SECRET = env.HASH_SECRET || (() => {
+  const f = path.join(path.dirname(DB_PATH), 'hash-secret');
+  try { return fs.readFileSync(f, 'utf8').trim(); } catch {}
+  const s = crypto.randomBytes(32).toString('hex');
+  fs.writeFileSync(f, s, { mode: 0o600 });
+  return s;
+})();
 db.pragma('journal_mode = WAL');
 const qIds = SURVEY.questions.map((q) => q.id);
 db.exec(`
